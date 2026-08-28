@@ -1,184 +1,60 @@
-# 📊 Análise de E-commerce Olist: Desvendando o Impacto da Logística na Satisfação do Cliente
+# Análise de E-commerce (Olist): O impacto da logística na satisfação do cliente
 
-[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![SQL](https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoft-sql-server&logoColor=white)](https://www.microsoft.com/sql-server)
-[![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
-[![Dataset](https://img.shields.io/badge/Dataset-Olist-green?style=for-the-badge)](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+Esse é um projeto de análise de dados que desenvolvi para investigar um problema clássico de quem compra e vende online no Brasil: como a logística e os atrasos afetam a reputação de uma marca. 
 
-> **🎯 Projeto desenvolvido em 2 semanas** | Análise completa de 100k+ pedidos (2016-2018) revelando como atrasos logísticos custam milhões em satisfação do cliente.
+Usei a base pública de dados do Olist (com mais de 100 mil pedidos entre 2016 e 2018) para entender onde estão os principais gargalos e o que os dados nos dizem sobre a experiência do cliente.
 
 ---
 
-## 🔥 Por que este projeto importa?
+## O que eu descobri de principal
 
-**O problema:** E-commerces brasileiros enfrentam um dilema crítico — **entregas atrasadas destroem reputação**, mas otimizar logística custa caro. Onde investir primeiro?
-
-**A resposta está nos dados.**
-
-Este projeto analisa o e-commerce da **Olist** (marketplace brasileiro) e revela o impacto real de atrasos logísticos na satisfação do cliente, oferecendo insights acionáveis para decisões estratégicas.
-
----
-
-## 💡 Principais Descobertas
-
-### 🚨 **Atrasos Logísticos = Desastre de Reputação**
-- **Pedidos pontuais:** Avaliação média de **4.29/5** ⭐
-- **Pedidos atrasados:** Avaliação despenca para **2.57/5** ⭐
-- **Impacto:** Queda de **40% na satisfação** por atraso
-
-### 📍 **Geografia Importa: Disparidade Regional**
-- **Norte/Nordeste:** Até **32 dias** de entrega em média
-- **Sul/Sudeste:** **8-12 dias** de entrega
-- **Conclusão:** Clientes em regiões remotas têm experiências drasticamente piores
-
-### 📈 **Crescimento Explosivo, mas Sustentável?**
-- **70x crescimento** em vendas durante 2017
-- **Pico Black Friday:** 3x volume normal
-- **Alerta:** 41% da base de clientes está "Em Risco" (análise RFM)
-
-### 🎯 **Lei de Pareto Aplicada**
-- **5 estados** (SP, RJ, MG, RS, PR) = **65%** do volume total
-- Oportunidade de otimizar logística focando em regiões-chave
+* **Atraso destrói a reputação:** Pedidos entregues no prazo têm uma avaliação média muito boa, de 4.29 de 5 estrelas. Mas quando o pedido atrasa, a nota despenca para 2.57. É uma queda de 40% na satisfação geral do cliente só por causa da logística.
+* **A região faz muita diferença:** Fica muito clara a desigualdade logística no país. Enquanto clientes do Sul e Sudeste recebem suas compras em cerca de 8 a 12 dias, a galera do Norte e Nordeste chega a esperar, em média, 32 dias. 
+* **Regra de Pareto na prática:** Apenas 5 estados (SP, RJ, MG, RS e PR) concentram 65% de todo o volume de vendas. Ou seja, otimizar a malha de entrega para essas regiões já resolve a maior parte do fluxo.
+* **Crescimento acelerado e risco de churn:** A Olist teve um crescimento absurdo de 70x no volume de vendas durante 2017, com picos altíssimos na Black Friday. Porém, rodando uma análise RFM (Recência, Frequência e Valor Monetário), notei que 41% da base de clientes se encontra em um status de "Risco", o que é um alerta para a retenção.
 
 ---
 
-## 🛠️ Metodologia & Stack Técnico
+## Como eu montei a análise (Stack)
 
-```
-📥 Dados Brutos (Kaggle)
-    ↓
-🐍 Python (Pandas, Matplotlib, Seaborn)
-    ├── EDA & Limpeza
-    ├── Segmentação RFM
-    └── Mapas Interativos (Folium)
-    ↓
-🗄️ SQL Server
-    ├── Queries Analíticas
-    ├── Agregações Geográficas
-    └── Análise Temporal
-    ↓
-📊 Power BI
-    ├── Dashboard Executivo
-    ├── Análise Logística
-    └── Matriz de Correlação
-```
+Para processar os dados e chegar nesses resultados, eu dividi o fluxo nas seguintes ferramentas:
 
-**Ferramentas:**
-- **Python (Google Colab):** Análise exploratória, visualizações estatísticas
-- **SQL Server:** Queries complexas, agregações por região/tempo
-- **Power BI:** Dashboards interativos para tomada de decisão
+* **Python (Pandas, Matplotlib, Seaborn):** Fiz toda a parte de limpeza, análise exploratória (EDA), a segmentação RFM e criei alguns mapas interativos usando a biblioteca Folium.
+* **SQL Server:** Usei para fazer queries mais pesadas, análises temporais e agregações geográficas para cruzar as tabelas do banco.
+* **Power BI:** Conectei os dados tratados para criar dashboards executivos e facilitar a visualização dos cruzamentos de logística vs. satisfação.
 
 ---
 
-## 📸 Dashboards Interativos
+## Dashboards
 
-### 🏢 Visão Geral: Crescimento & Geografia
+Criei duas visões principais no Power BI para resumir a história dos dados:
+
+**1. Visão Geral: Crescimento e Distribuição Geográfica**
+Aqui o foco foi mostrar a linha do tempo das vendas (2016-2018), quais são as categorias que mais vendem (Cama, Mesa e Banho liderando) e a concentração de pedidos por estado.
+
 ![Dashboard Crescimento](https://private-user-images.githubusercontent.com/177060690/555611039-6ef6a373-a91a-4a77-9f12-5466c5d7a4b6.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NzU2ODQxMzIsIm5iZiI6MTc3NTY4MzgzMiwicGF0aCI6Ii8xNzcwNjA2OTAvNTU1NjExMDM5LTZlZjZhMzczLWE5MWEtNGE3Ny05ZjEyLTU0NjZjNWQ3YTRiNi5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwNDA4JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDQwOFQyMTMwMzJaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT02OGI1YWViODVkYTVlMmNjMmMxYmJhNTA1OWMzNTAwOGE3NTBjODkyYzBhNjA0MmVkODM5NDg3ZjZmYjFiNmRiJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.a6CaEn1raraO_eYeez8fQRo_sB4d1RII7zZP3iVUEKY)
 
-**Destaques:**
-- Linha temporal de crescimento 2016-2018
-- Concentração geográfica por estado (Pareto)
-- Top categorias de produtos
+**2. Visão Logística e Satisfação**
+Neste painel fica visualmente claro o impacto do atraso nas notas dos clientes, além de trazer um mapa de calor com o tempo de entrega médio por região do Brasil.
 
-### 🚚 Análise Crítica: Logística × Satisfação
 ![Dashboard Logística](https://private-user-images.githubusercontent.com/177060690/555610971-17e93c19-b7cf-4646-8222-02031d24d688.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NzU2ODQxMzIsIm5iZiI6MTc3NTY4MzgzMiwicGF0aCI6Ii8xNzcwNjA2OTAvNTU1NjEwOTcxLTE3ZTkzYzE5LWI3Y2YtNDY0Ni04MjIyLTAyMDMxZDI0ZDY4OC5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwNDA4JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDQwOFQyMTMwMzJaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT00MWVkOGY5ZjU5MWZlNjU1NjgzZjJhOTJmMmExMjQwZGE2ODhlM2JlNDc3Y2NiZTBkMWFiMzMxNWI2ODE2OTE5JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.kfSoE38mHvB7I2GBJEmakFkvo99IP0WviapP7ifSwNE)
 
-**Destaques:**
-- **Impacto visual:** Atraso → Queda de nota 5 para 2.5
-- Mapa de calor: Tempo de entrega por região
-- Correlação entre prazo estimado vs. real
+---
+
+## Como explorar os arquivos do projeto
+
+Se você quiser ver o código ou rodar o dashboard na sua máquina, deixei tudo organizado:
+
+* **Análise em Python (Notebook):** Como o GitHub não renderiza os mapas do Folium nativamente, recomendo visualizar o notebook completo [através do NBviewer clicando aqui](https://nbviewer.org/github/vvnvms/Analise-Olist-Ecommerce/blob/1b26da8c4bc5c5dbfd3db9e916a34900cfca4da6/Analise_Olist_Notebook.ipynb). O arquivo no repositório é o `Analise_Olist_Notebook.ipynb`.
+* **Dashboard em Power BI:** É só baixar o arquivo `Analise_Olist_PBI.pbix` e abrir no Power BI Desktop para interagir com os gráficos.
+* **Queries SQL:** Todo o código que usei no banco de dados está comentado no arquivo `QueryAnaliseOlist.sql`.
+
+*Dataset original:* A base de dados utilizada é a [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), disponível no Kaggle.
 
 ---
 
-## 📂 Estrutura do Projeto
+## Sobre mim
 
-```
-Analise-Olist-Ecommerce/
-│
-├── 📓 Analise_Olist_Notebook.ipynb    # Análise Python completa
-├── 🗄️ QueryAnaliseOlist.sql          # Queries SQL documentadas
-├── 📊 Analise_Olist_PBI.pbix          # Dashboard Power BI
-├── 📸 Fotos_PowerBI.md                # Screenshots dos dashboards
-└── 📄 README.md                       # Este arquivo
-```
+Meu nome é **Vinicius Vecchiotti**, sou estudante de Ciência e Tecnologia na UFABC e estou em formação para atuar como Analista de Dados. 
 
----
-
-## 🔍 Análises Realizadas
-
-| Análise | Técnica | Insight |
-|---------|---------|---------|
-| **Crescimento Temporal** | Time Series | 70x crescimento em 2017 |
-| **Concentração Geográfica** | Lei de Pareto | 5 estados = 65% do volume |
-| **Categorias Top** | Ranking | Cama/mesa/banho lidera vendas |
-| **Satisfação Cliente** | Correlação | Atraso = -40% na nota |
-| **Matriz Logística** | Heatmap | Norte/Nordeste até 4x mais lento |
-| **Tempo de Entrega** | Box Plot | Variação de 8-32 dias por estado |
-| **Segmentação RFM** | Clustering | 41% clientes em risco |
-| **Mapa Interativo** | Geospatial | Hotspots de atraso |
-
----
-
-## 🎓 O que aprendi
-
-- **Python:** Pandas avançado, visualizações com Matplotlib/Seaborn, Folium para mapas
-- **SQL:** JOINs complexos, agregações, window functions
-- **Power BI:** DAX, relacionamentos, dashboards executivos
-- **Negócios:** Análise RFM, Lei de Pareto, correlação logística × satisfação
-
----
-
-## 🚀 Como Explorar
-
-### 📊 Dashboard Power BI
-**Arquivo:** `Analise_Olist_PBI.pbix`  
-> Abra no Power BI Desktop para interagir com filtros e drill-downs
-
-### 🐍 Análise Python (Com Mapa Interativo!)
-**GitHub não renderiza mapas Folium**, então use:  
-👉 **[Ver Notebook Completo no NBviewer](https://nbviewer.org/github/vvnvms/Analise-Olist-Ecommerce/blob/1b26da8c4bc5c5dbfd3db9e916a34900cfca4da6/Analise_Olist_Notebook.ipynb)**
-
-### 🗄️ Queries SQL
-**Arquivo:** `QueryAnaliseOlist.sql`  
-> Queries comentadas para replicar análises
-
----
-
-## 📊 Dataset
-
-**Fonte:** [Brazilian E-Commerce Public Dataset by Olist (Kaggle)](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
-
-**Escopo:**
-- 100k+ pedidos (2016-2018)
-- 8 tabelas relacionadas
-- Dados reais anonimizados
-
----
-
-## 🎯 Próximos Passos (Roadmap)
-
-- [ ] Análise preditiva: Modelo de regressão para prever atrasos
-- [ ] Dashboard em tempo real com Streamlit
-- [ ] Análise de sentimento em reviews de clientes
-- [ ] Otimização de rotas logísticas com algoritmos de grafos
-
----
-
-## 👤 Sobre o Autor
-
-**Vinicius Vecchiotti**  
-Estudante de Ciência da Computação (UFABC) | Analista de Dados em Formação
-
-📧 viniciusvecchiotti@gmail.com  
-💼 [LinkedIn](https://www.linkedin.com/in/viniciusvecchiotti/)  
-🌐 [Portfólio](https://vvecchiotti.vercel.app/)
-
----
-
-## 📝 Licença
-
-Este projeto está sob a licença MIT. Sinta-se livre para usar e adaptar!
-
----
-
-⭐ **Se este projeto ajudou você, deixe uma estrela!** ⭐
+Fique à vontade para me mandar um e-mail (viniciusvecchiotti@gmail.com), conectar comigo no [LinkedIn](https://www.linkedin.com/in/viniciusvecchiotti/) ou dar uma olhada em outros projetos no meu [Portfólio](https://vvecchiotti.vercel.app/).
